@@ -106,7 +106,7 @@ struct BeforeAfterDetailView: View {
                 .font(.caption)
                 .fontWeight(.semibold)
                 .monospacedDigit()
-                .foregroundStyle(abs(delta) < 1.0 ? .secondary : .blue)
+                .foregroundStyle(abs(delta) < 1.0 ? Color.secondary : Color.blue)
                 .frame(width: 58, alignment: .trailing)
         }
         .padding(.vertical, 4)

@@ -125,13 +125,13 @@ struct RiderProfileView: View {
                 } label: {
                     HStack {
                         Image(systemName: point.iconName)
-                            .foregroundStyle(selected ? .red : .secondary)
+                            .foregroundStyle(selected ? Color.red : Color.secondary)
                             .frame(width: 24)
                         Text(point.rawValue)
                             .foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(selected ? .red : .secondary)
+                            .foregroundStyle(selected ? Color.red : Color.secondary)
                     }
                 }
             }
