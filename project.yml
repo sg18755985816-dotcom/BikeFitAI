@@ -1,0 +1,82 @@
+name: BikeFitAI
+options:
+  bundleIdPrefix: com.bikefitai
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: "NO"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  BikeFitAI:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: BikeFitAI
+        excludes:
+          - "**/*.md"
+          - "Info.plist"
+    info:
+      path: BikeFitAI/Info.plist
+      properties:
+        CFBundleDisplayName: BikeFitAI
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: "BikeFitAI 需要使用相机以 60fps 录制您的侧视骑行视频，所有姿态识别均在 iPhone 本地完成，不会上传视频。"
+        NSPhotoLibraryUsageDescription: "BikeFitAI 需要访问相册以导入您已拍摄的骑行视频进行姿态分析。"
+        NSMotionUsageDescription: "BikeFitAI 需要使用陀螺仪实时监测手机拍摄水平角度，减少透视畸变误差。"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bikefitai.app
+        INFOPLIST_FILE: BikeFitAI/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+
+  BikeFitAITests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: BikeFitAITests
+    dependencies:
+      - target: BikeFitAI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bikefitai.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BikeFitAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BikeFitAI"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  BikeFitAI:
+    build:
+      targets:
+        BikeFitAI: all
+        BikeFitAITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - BikeFitAITests
+    archive:
+      config: Release
